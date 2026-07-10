@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Moretti — Sartoria Clandestina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro: #0d0c0b;
+    --negro-humo: #1c1a17;
+    --burdeos: #4a1119;
+    --burdeos-oscuro: #2c0a10;
+    --oro: #c6a15b;
+    --oro-claro: #e6cf9a;
+    --marfil: #ede6d6;
+    --verde-fieltro: #1f3d2e;
+    --linea: rgba(198,161,91,0.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--negro);
+    color:var(--marfil);
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Playfair Display', serif;
+    letter-spacing:0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:0.28em;
+    font-size:13px;
+    color:var(--oro);
+    text-transform:uppercase;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- fondo de raya diplomática ---------- */
+  .pinstripe{
+    background-image:repeating-linear-gradient(
+      100deg,
+      transparent,
+      transparent 38px,
+      rgba(198,161,91,0.045) 39px,
+      rgba(198,161,91,0.045) 40px
+    );
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 6vw;
+    background:linear-gradient(to bottom, rgba(13,12,11,0.95), rgba(13,12,11,0));
+    transition:background 0.4s ease, padding 0.4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(13,12,11,0.92);
+    backdrop-filter:blur(6px);
+    padding:12px 6vw;
+    box-shadow:0 1px 0 var(--linea);
+  }
+
+  .marca{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:0.04em;
+    color:var(--marfil);
+    text-decoration:none;
+  }
+  .marca .sello-mini{
+    width:34px;height:34px;border:1.5px solid var(--oro);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--oro);
+    flex-shrink:0;
+  }
+
+  nav{display:flex;gap:34px;align-items:center;}
+  nav a{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:14px;
+    letter-spacing:0.18em;
+    text-decoration:none;
+    color:var(--marfil);
+    opacity:0.85;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a::after{
+    content:'';
+    position:absolute;left:0;bottom:0;
+    width:0; height:1px;
+    background:var(--oro);
+    transition:width .35s ease;
+  }
+  nav a:hover::after{width:100%;}
+  nav a:hover{opacity:1;}
+
+  .nav-toggle{display:none;background:none;border:1px solid var(--oro);color:var(--oro);
+    font-family:'Bebas Neue',sans-serif;letter-spacing:.15em;font-size:13px;padding:8px 14px;cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    padding:140px 6vw 100px;
+    background:
+      linear-gradient(180deg, rgba(13,12,11,0.55) 0%, rgba(13,12,11,0.78) 55%, var(--negro) 100%),
+      radial-gradient(ellipse at 50% 0%, rgba(74,17,25,0.35), transparent 60%),
+      url('https://images.pexels.com/photos/36521192/pexels-photo-36521192.jpeg?auto=compress&cs=tinysrgb&w=1600') center 20%/cover no-repeat,
+      var(--negro);
+  }
+  .hero > *{position:relative; z-index:1;}
+
+  .hero .eyebrow{margin-bottom:26px; opacity:0; animation:subir .9s ease .2s forwards;}
+
+  .hero h1{
+    font-size:clamp(40px, 7vw, 92px);
+    font-weight:700;
+    color:var(--marfil);
+    max-width:16ch;
+    line-height:1.04;
+    opacity:0;
+    animation:subir 1s ease .4s forwards;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--oro-claro);
+  }
+
+  .hero p.sub{
+    margin-top:28px;
+    max-width:46ch;
+    font-size:21px;
+    color:rgba(237,230,214,0.75);
+    font-style:italic;
+    opacity:0;
+    animation:subir 1s ease .65s forwards;
+  }
+
+  @keyframes subir{
+    from{opacity:0; transform:translateY(22px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .cta-fila{
+    margin-top:46px;
+    display:flex;
+    gap:22px;
+    opacity:0;
+    animation:subir 1s ease .85s forwards;
+  }
+
+  .btn{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:0.2em;
+    font-size:14px;
+    padding:16px 34px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid var(--oro);
+    transition:all .35s ease;
+  }
+  .btn.solido{background:var(--oro); color:var(--negro);}
+  .btn.solido:hover{background:var(--oro-claro); border-color:var(--oro-claro);}
+  .btn.linea{color:var(--marfil); border-color:rgba(237,230,214,0.4);}
+  .btn.linea:hover{border-color:var(--oro); color:var(--oro);}
+
+  .cinta{
+    position:absolute;
+    bottom:36px; left:0; right:0;
+    display:flex; justify-content:center;
+    gap:0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .cinta span{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:12px;
+    letter-spacing:0.3em;
+    color:rgba(198,161,91,0.5);
+    padding:0 18px;
+  }
+
+  /* ---------- secciones generales ---------- */
+  section{padding:120px 6vw;}
+  .titulo-seccion{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 70px;
+  }
+  .titulo-seccion .eyebrow{display:block; margin-bottom:16px;}
+  .titulo-seccion h2{font-size:clamp(30px,4vw,48px); font-weight:600;}
+  .titulo-seccion p{margin-top:16px; color:rgba(237,230,214,0.7); font-size:19px;}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- el código ---------- */
+  .codigo{
+    background:
+      linear-gradient(180deg, rgba(28,26,23,0.93), rgba(28,26,23,0.97)),
+      url('https://images.pexels.com/photos/6050409/pexels-photo-6050409.jpeg?auto=compress&cs=tinysrgb&w=1200') center 25%/cover no-repeat;
+    border-top:1px solid var(--linea);
+    border-bottom:1px solid var(--linea);
+  }
+  .codigo-grid{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border:1px solid var(--linea);
+  }
+  .articulo{
+    padding:44px 36px;
+    border-right:1px solid var(--linea);
+    position:relative;
+  }
+  .articulo:last-child{border-right:none;}
+  .articulo .num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:13px;
+    color:var(--oro);
+    letter-spacing:.2em;
+  }
+  .articulo h3{
+    font-size:26px;
+    margin:14px 0 12px;
+    font-weight:600;
+  }
+  .articulo p{color:rgba(237,230,214,0.7); font-size:17px;}
+
+  /* ---------- catálogo ---------- */
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:60px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:.16em;
+    font-size:14px;
+    padding:12px 26px;
+    background:transparent;
+    border:1px solid var(--linea);
+    color:rgba(237,230,214,0.6);
+    cursor:pointer;
+    transition:all .3s ease;
+  }
+  .tab-btn.activo, .tab-btn:hover{
+    border-color:var(--oro);
+    color:var(--oro-claro);
+    background:rgba(198,161,91,0.06);
+  }
+
+  .catalogo-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+    max-width:1400px;
+    margin:0 auto;
+  }
+  #panel-trajes{
+    grid-template-columns:repeat(5, 1fr);
+    max-width:1500px;
+  }
+  #panel-trajes .exp-cuerpo h3{font-size:20px;}
+  #panel-trajes .exp-visual{height:190px;}
+  .catalogo-panel{display:none;}
+  .catalogo-panel.activo{display:grid;}
+
+  .expediente{
+    background:var(--negro-humo);
+    border:1px solid var(--linea);
+    position:relative;
+    transition:transform .4s ease, border-color .4s ease, box-shadow .4s ease;
+  }
+  .expediente:hover{
+    transform:translateY(-6px);
+    border-color:var(--oro);
+    box-shadow:0 24px 50px -20px rgba(0,0,0,0.6);
+  }
+
+  .exp-visual{
+    height:260px;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(198,161,91,0.12), transparent 55%),
+      linear-gradient(160deg, #201d19, #0d0c0b);
+    border-bottom:1px solid var(--linea);
+    overflow:hidden;
+  }
+  .exp-visual img{
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 20%;
+    filter:grayscale(55%) sepia(18%) contrast(1.12) brightness(0.85);
+    transition:transform .6s ease, filter .6s ease;
+  }
+  .expediente:hover .exp-visual img{
+    transform:scale(1.06);
+    filter:grayscale(30%) sepia(22%) contrast(1.15) brightness(0.92);
+  }
+  .exp-visual::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(13,12,11,0.15) 0%, rgba(13,12,11,0.55) 100%),
+      linear-gradient(100deg, rgba(74,17,25,0.28), rgba(198,161,91,0.08));
+    pointer-events:none;
+  }
+  .exp-ficha{
+    position:absolute; top:14px; left:14px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:11px; letter-spacing:.15em;
+    color:rgba(198,161,91,0.75);
+    border:1px solid rgba(198,161,91,0.4);
+    padding:4px 8px;
+  }
+  .sello{
+    position:absolute; top:12px; right:14px;
+    width:56px;height:56px;
+    border:2px solid var(--burdeos);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-14deg);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:9px; letter-spacing:.05em;
+    color:#d3616f;
+    text-align:center;
+    line-height:1.1;
+    opacity:0.85;
+    mix-blend-mode:screen;
+  }
+
+  .exp-cuerpo{padding:26px 26px 30px;}
+  .exp-cuerpo .categoria{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:12px; letter-spacing:.18em;
+    color:var(--oro);
+  }
+  .exp-cuerpo h3{
+    font-size:25px; margin:8px 0 8px;
+    font-weight:600;
+  }
+  .exp-cuerpo p.desc{
+    font-size:16px;
+    color:rgba(237,230,214,0.65);
+    min-height:48px;
+  }
+  .exp-pie{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+    padding-top:16px;
+    border-top:1px dashed var(--linea);
+  }
+  .precio{font-family:'Playfair Display', serif; font-size:22px; color:var(--oro-claro);}
+  .anadir{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:12px; letter-spacing:.15em;
+    background:none;
+    border:1px solid var(--oro);
+    color:var(--oro);
+    padding:9px 16px;
+    cursor:pointer;
+    transition:all .3s ease;
+  }
+  .anadir:hover{background:var(--oro); color:var(--negro);}
+
+  /* ---------- testimonios ---------- */
+  .testimonios{
+    background:var(--verde-fieltro);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(0,0,0,0.25), transparent 60%),
+      linear-gradient(180deg, var(--verde-fieltro), #142a20);
+  }
+  .test-grid{
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:34px;
+  }
+  .test{
+    padding:0 20px;
+  }
+  .test .comillas{font-family:'Playfair Display',serif; font-size:50px; color:var(--oro); line-height:0; display:block; margin-bottom:14px;}
+  .test p.cita{font-style:italic; font-size:19px; color:var(--marfil);}
+  .test .firma{
+    margin-top:18px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:12px; letter-spacing:.15em;
+    color:rgba(237,230,214,0.6);
+  }
+
+  /* ---------- contacto ---------- */
+  .contacto{
+    text-align:center;
+    position:relative;
+  }
+  .contacto-caja{
+    max-width:560px; margin:0 auto;
+    border:1px solid var(--linea);
+    padding:60px 44px;
+    position:relative;
+    background:var(--negro-humo);
+  }
+  .lacre{
+    width:74px; height:74px;
+    border-radius:50%;
+    margin:0 auto 26px;
+    background:radial-gradient(circle at 35% 30%, #8a2530, var(--burdeos-oscuro));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    color:var(--oro-claro);
+    font-size:22px;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,0.7);
+  }
+  .contacto h2{font-size:clamp(28px,3.6vw,40px); margin-bottom:14px;}
+  .contacto p{color:rgba(237,230,214,0.68); margin-bottom:34px;}
+
+  .form-fila{display:flex; gap:14px; max-width:420px; margin:0 auto; flex-wrap:wrap;}
+  .form-fila input{
+    flex:1; min-width:200px;
+    background:transparent;
+    border:1px solid var(--linea);
+    color:var(--marfil);
+    padding:14px 16px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:17px;
+  }
+  .form-fila input::placeholder{color:rgba(237,230,214,0.4);}
+  .form-fila input:focus, nav a:focus-visible, .btn:focus-visible, .anadir:focus-visible, .tab-btn:focus-visible{
+    outline:2px solid var(--oro); outline-offset:2px;
+  }
+  .form-nota{
+    margin-top:26px;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:12px;
+    letter-spacing:.15em;
+    color:rgba(198,161,91,0.7);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:50px 6vw 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--linea);
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  footer .marca{font-size:18px;}
+  footer .cols{display:flex; gap:50px; flex-wrap:wrap;}
+  footer .col h4{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:12px; letter-spacing:.18em; color:var(--oro);
+    margin-bottom:12px;
+  }
+  footer .col a{
+    display:block;
+    font-size:15px;
+    color:rgba(237,230,214,0.65);
+    text-decoration:none;
+    margin-bottom:8px;
+  }
+  footer .col a:hover{color:var(--oro-claro);}
+  .legal{
+    width:100%;
+    text-align:center;
+    font-size:13px;
+    color:rgba(237,230,214,0.35);
+    margin-top:30px;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:.1em;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px){
+    #panel-trajes{grid-template-columns:repeat(3, 1fr);}
+  }
+  @media (max-width: 900px){
+    .codigo-grid{grid-template-columns:1fr;}
+    .articulo{border-right:none; border-bottom:1px solid var(--linea);}
+    .catalogo-grid{grid-template-columns:repeat(2,1fr);}
+    #panel-trajes{grid-template-columns:repeat(2,1fr);}
+    .test-grid{grid-template-columns:1fr; gap:44px;}
+  }
+  @media (max-width: 640px){
+    #panel-trajes{grid-template-columns:1fr;}
+    nav{
+      position:fixed; top:0; right:0; height:100vh; width:78%;
+      background:var(--negro-humo);
+      flex-direction:column; justify-content:center; align-items:flex-start;
+      padding:0 40px;
+      transform:translateX(100%);
+      transition:transform .4s ease;
+      border-left:1px solid var(--linea);
+    }
+    nav.abierto{transform:translateX(0);}
+    .nav-toggle{display:block;}
+    .catalogo-grid{grid-template-columns:1fr;}
+    section{padding:90px 6vw;}
+    .form-fila{flex-direction:column;}
+  }
+</style>
+</head>
+<body class="pinstripe">
+
+<header id="header">
+  <a href="#inicio" class="marca">
+    <span class="sello-mini">CM</span>
+    CASA MORETTI
+  </a>
+  <nav id="nav">
+    <a href="#codigo">El Código</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#testimonios">Recomendaciones</a>
+    <a href="#contacto">Cita Previa</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">MENÚ</button>
+</header>
+
+<section class="hero" id="inicio">
+  <span class="eyebrow">Sartoria Clandestina — Est. 1947</span>
+  <h1>El silencio se viste <em>de tres piezas.</em></h1>
+  <p class="sub">En Casa Moretti no vendemos trajes. Entregamos el respeto que un hombre no tiene que pedir dos veces.</p>
+  <div class="cta-fila">
+    <a href="#catalogo" class="btn solido">Ver el Catálogo</a>
+    <a href="#contacto" class="btn linea">Pedir Cita</a>
+  </div>
+  <div class="cinta">
+    <span>TRAJES A MEDIDA</span><span>·</span><span>CORBATAS DE SEDA</span><span>·</span>
+    <span>SOMBREROS FEDORA</span><span>·</span><span>DISCRECIÓN ABSOLUTA</span><span>·</span>
+    <span>SOLO CON INVITACIÓN</span>
+  </div>
+</section>
+
+<section class="codigo" id="codigo">
+  <div class="titulo-seccion reveal">
+    <span class="eyebrow">El Código</span>
+    <h2>Tres reglas, ninguna excepción</h2>
+    <p>Antes de cortar una tela, en Casa Moretti se cortan las intenciones. Así trabajamos desde hace tres generaciones.</p>
+  </div>
+  <div class="codigo-grid reveal">
+    <div class="articulo">
+      <span class="num">ARTÍCULO I</span>
+      <h3>Discreción</h3>
+      <p>Nada de etiquetas visibles ni logos que griten. El buen gusto no necesita testigos, solo resultados.</p>
+    </div>
+    <div class="articulo">
+      <span class="num">ARTÍCULO II</span>
+      <h3>Calidad de familia</h3>
+      <p>Lana de Biella, seda de Como, hilo encerado a mano. Lo que entra a nuestro taller no sale sin ganarse el nombre.</p>
+    </div>
+    <div class="articulo">
+      <span class="num">ARTÍCULO III</span>
+      <h3>Lealtad</h3>
+      <p>Un traje de Casa Moretti se hereda, se repara y se respeta. Jamás se reemplaza por capricho.</p>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="titulo-seccion reveal">
+    <span class="eyebrow">Colección Privada</span>
+    <h2>Solo Calidad El Don</h2>
+    <p>Una sola calidad. Quince piezas. Nada por debajo se lleva el nombre Moretti.</p>
+  </div>
+
+  <div class="tabs reveal">
+    <button class="tab-btn activo" data-tab="trajes">Trajes</button>
+    <button class="tab-btn" data-tab="corbatas">Corbatas</button>
+    <button class="tab-btn" data-tab="accesorios">Accesorios</button>
+  </div>
+
+  <div class="catalogo-grid activo" id="panel-trajes">
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-001</span>
+        <img src="https://images.pexels.com/photos/6213709/pexels-photo-6213709.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Il Sovrano</h3>
+        <p class="desc">Lana Súper 150's gris grafito, corte veneciano. La primera prenda de la colección Don.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-002</span>
+        <img src="https://images.pexels.com/photos/16159027/pexels-photo-16159027.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Bianco Notte</h3>
+        <p class="desc">Esmoquin blanco marfil con solapa de raso. Reservado para la noche en que todo se decide.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-003</span>
+        <img src="https://images.pexels.com/photos/20428090/pexels-photo-20428090.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Nero Assoluto</h3>
+        <p class="desc">Negro absoluto, lana y seda de Biella. El traje que entra primero a cualquier salón.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-004</span>
+        <img src="https://images.pexels.com/photos/27871997/pexels-photo-27871997.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Archivio Privato</h3>
+        <p class="desc">Espiga vintage restaurada a mano. Pieza única de guardarropa heredado.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-005</span>
+        <img src="https://images.pexels.com/photos/32427323/pexels-photo-32427323.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Sabbia Reale</h3>
+        <p class="desc">Beige camel de cachemira ligera. Para acuerdos que se cierran de día.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-006</span>
+        <img src="https://images.pexels.com/photos/35564328/pexels-photo-35564328.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Ombra di Vetro</h3>
+        <p class="desc">Negro con brillo sutil, forro de raso burdeos. Silencioso incluso bajo la luz.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-007</span>
+        <img src="https://images.pexels.com/photos/35865086/pexels-photo-35865086.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Finestra Alta</h3>
+        <p class="desc">Gris piedra de lana peinada. Un corte que no necesita levantar la voz.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-008</span>
+        <img src="https://images.pexels.com/photos/36553721/pexels-photo-36553721.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Verde Riservato</h3>
+        <p class="desc">Beige verdoso de temporada, entretela flotante. Discreción absoluta al aire libre.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-009</span>
+        <img src="https://images.pexels.com/photos/36553733/pexels-photo-36553733.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Ramo d'Oro</h3>
+        <p class="desc">Beige dorado de lino y lana. La pieza que se hereda antes de usarse.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-010</span>
+        <img src="https://images.pexels.com/photos/12210280/pexels-photo-12210280.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Cielo di Mezzanotte</h3>
+        <p class="desc">Azul medianoche con corbata a juego. El acuerdo que se firma al atardecer.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-011</span>
+        <img src="https://images.pexels.com/photos/15603998/pexels-photo-15603998.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Collo di Ferro</h3>
+        <p class="desc">Detalle de solapa en lana gris carbón. La textura que se siente antes de verse.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-012</span>
+        <img src="https://images.pexels.com/photos/33624069/pexels-photo-33624069.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Il Consiglio</h3>
+        <p class="desc">Colección completa expuesta para la familia. Cada corte, una decisión distinta.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-013</span>
+        <img src="https://images.pexels.com/photos/6065984/pexels-photo-6065984.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Vetrina della Casa</h3>
+        <p class="desc">Selección permanente en el salón principal. Lo que se exhibe, ya fue aprobado.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-014</span>
+        <img src="https://images.pexels.com/photos/32427323/pexels-photo-32427323.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" style="object-position:60% 40%; transform:scale(1.35);">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Sabbia Reale — Trama</h3>
+        <p class="desc">Detalle de tejido de la pieza D-005. Cachemira ligera vista de cerca.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">EL DON-D-015</span>
+        <img src="https://images.pexels.com/photos/35564328/pexels-photo-35564328.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" style="object-position:60% 40%; transform:scale(1.35);">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">TRAJE · CALIDAD ÚNICA</span>
+        <h3>Ombra di Vetro — Trama</h3>
+        <p class="desc">Detalle de tejido de la pieza D-006. Lana con brillo sutil vista de cerca.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="catalogo-grid" id="panel-corbatas">
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">SEDA-C-001</span>
+        <img src="https://images.pexels.com/photos/32392710/pexels-photo-32392710.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">CORBATA</span>
+        <h3>Baule di Seta</h3>
+        <p class="desc">Selección de corbatas de seda guardadas en su caja original de familia.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">SEDA-C-002</span>
+        <img src="https://images.pexels.com/photos/34342976/pexels-photo-34342976.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">CORBATA</span>
+        <h3>Rotolo Cromatico</h3>
+        <p class="desc">Colección enrollada a mano, lista para el salón de pruebas.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">SEDA-C-003</span>
+        <img src="https://images.pexels.com/photos/45055/pexels-photo-45055.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">CORBATA</span>
+        <h3>Motivo Blu</h3>
+        <p class="desc">Seda azul con motivo geométrico. Una sola corbata, ninguna duda.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">SEDA-C-004</span>
+        <img src="https://images.pexels.com/photos/4637863/pexels-photo-4637863.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">CORBATA</span>
+        <h3>Da Riposo</h3>
+        <p class="desc">Rayas clásicas en reposo sobre terciopelo. Lista antes de la reunión.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">SEDA-C-005</span>
+        <img src="https://images.pexels.com/photos/63196/pexels-photo-63196.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">CORBATA</span>
+        <h3>Verde e Cuoio</h3>
+        <p class="desc">Verde y blanco junto al cuero, en la entrada de la casa.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">SEDA-C-006</span>
+        <img src="https://images.pexels.com/photos/167686/pexels-photo-167686.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">CORBATA</span>
+        <h3>Kit da Viaggio</h3>
+        <p class="desc">Parte del set de viaje reservado: cuero, libreta y seda.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="catalogo-grid" id="panel-accesorios">
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">PIEZA-A-001</span>
+        <img src="https://images.pexels.com/photos/34200743/pexels-photo-34200743.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">ACCESORIO</span>
+        <h3>Collezione Fedora</h3>
+        <p class="desc">Selección de sombreros de fieltro, expuestos para la familia.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+    <article class="expediente">
+      <div class="exp-visual">
+        <span class="exp-ficha">PIEZA-A-002</span>
+        <img src="https://images.pexels.com/photos/6538433/pexels-photo-6538433.jpeg?auto=compress&cs=tinysrgb&w=800" alt="">
+      </div>
+      <div class="exp-cuerpo">
+        <span class="categoria">ACCESORIO</span>
+        <h3>Il Portafolios</h3>
+        <p class="desc">Maletín de cuero italiano cosido a mano, cierre de latón macizo.</p>
+        <div class="exp-pie">
+          <span class="precio">Bajo consulta</span>
+          <button class="anadir">Solicitar</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="testimonios" id="testimonios">
+  <div class="titulo-seccion reveal">
+    <span class="eyebrow">Voz de la Casa</span>
+    <h2 style="color:var(--marfil);">Recomendaciones</h2>
+  </div>
+  <div class="test-grid reveal">
+    <div class="test">
+      <span class="comillas">“</span>
+      <p class="cita">Entré a la reunión y nadie preguntó mi nombre. El traje ya había hablado por mí.</p>
+      <span class="firma">— UN CLIENTE DE CONFIANZA, NUEVA YORK</span>
+    </div>
+    <div class="test">
+      <span class="comillas">“</span>
+      <p class="cita">Tres generaciones de mi familia han vestido Casa Moretti. Ninguna se ha arrepentido.</p>
+      <span class="firma">— HERENCIA FAMILIAR, CHICAGO</span>
+    </div>
+    <div class="test">
+      <span class="comillas">“</span>
+      <p class="cita">Piden discreción y la entregan. El corte es el único que sabe guardar un secreto.</p>
+      <span class="firma">— SOCIO PREFERENCIAL, MIAMI</span>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="contacto-caja reveal">
+    <div class="lacre">CM</div>
+    <h2>Solo con cita previa</h2>
+    <p>Deje su nombre y un contacto. Alguien de la casa se comunicará con usted, discretamente.</p>
+    <form class="form-fila" onsubmit="return manejarEnvio(event)">
+      <input type="text" placeholder="Su nombre" required>
+      <input type="email" placeholder="Su correo" required>
+      <button type="submit" class="btn solido" style="border:none;">Enviar</button>
+    </form>
+    <p class="form-nota" id="notaForm">RESPUESTA EN 24 HORAS · NADIE MÁS SE ENTERA</p>
+  </div>
+</section>
+
+<footer>
+  <a href="#inicio" class="marca">CASA MORETTI</a>
+  <div class="cols">
+    <div class="col">
+      <h4>CASA</h4>
+      <a href="#codigo">El Código</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#testimonios">Recomendaciones</a>
+    </div>
+    <div class="col">
+      <h4>SERVICIO</h4>
+      <a href="#contacto">Cita a Medida</a>
+      <a href="#contacto">Ajustes y Reparaciones</a>
+      <a href="#contacto">Entregas Privadas</a>
+    </div>
+    <div class="col">
+      <h4>TALLER</h4>
+      <a href="#">Via Sartoria 12, Palermo</a>
+      <a href="#">Bajo cita únicamente</a>
+    </div>
+  </div>
+  <p class="legal">CASA MORETTI · SARTORIA CLANDESTINA · LO QUE SE COSE AQUÍ, NO SE DESHACE</p>
+</footer>
+
+<script>
+  // Header con fondo al hacer scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Menú móvil
+  const nav = document.getElementById('nav');
+  const navToggle = document.getElementById('navToggle');
+  navToggle.addEventListener('click', () => {
+    const abierto = nav.classList.toggle('abierto');
+    navToggle.setAttribute('aria-expanded', abierto);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('abierto');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Pestañas del catálogo
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const paneles = {
+    trajes: document.getElementById('panel-trajes'),
+    corbatas: document.getElementById('panel-corbatas'),
+    accesorios: document.getElementById('panel-accesorios')
+  };
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('activo'));
+      btn.classList.add('activo');
+      Object.values(paneles).forEach(p => p.classList.remove('activo'));
+      paneles[btn.dataset.tab].classList.add('activo');
+    });
+  });
+
+  // Revelado al hacer scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Formulario de contacto (simulado, no envía datos reales)
+  function manejarEnvio(e){
+    e.preventDefault();
+    const nota = document.getElementById('notaForm');
+    nota.textContent = 'SOLICITUD RECIBIDA · GRACIAS POR SU CONFIANZA';
+    e.target.reset();
+    return false;
+  }
+
+  // Botones "Reservar / Añadir" (simulado)
+  document.querySelectorAll('.anadir').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const original = btn.textContent;
+      btn.textContent = 'Anotado ✓';
+      setTimeout(() => btn.textContent = original, 1600);
+    });
+  });
+</script>
+
+</body>
+</html>
